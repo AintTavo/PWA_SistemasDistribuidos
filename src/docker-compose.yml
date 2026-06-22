@@ -1,0 +1,68 @@
+# ══════════════════════════════════════════════════════════════════
+#  DinosWiki — Docker Compose
+#  Producción: un solo contenedor monolítico + volumen persistente
+# ══════════════════════════════════════════════════════════════════
+
+# Nombre de proyecto explícito (evita colisión con otras carpetas "src").
+name: dinoswiki
+
+services:
+  # ── Aplicación monolítica (API + Frontend estático) ─────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dinoswiki_app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      BASE_URL: ${BASE_URL:-http://localhost:8080}
+      DB_PATH: /app/data/dinoswiki.db
+      JWT_SECRET: ${JWT_SECRET:-cambiar-este-secreto-en-produccion-minimo-32chars}
+      JWT_EXPIRES: ${JWT_EXPIRES:-7d}
+      # SMTP — configura en .env
+      SMTP_HOST: ${SMTP_HOST:-smtp.ethereal.email}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_USE_ETHEREAL: ${SMTP_USE_ETHEREAL:-true}
+      ETHEREAL_USER: ${ETHEREAL_USER:-}
+      ETHEREAL_PASS: ${ETHEREAL_PASS:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+    volumes:
+      - dinoswiki_data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ── Nginx reverse proxy (opcional, descomenta si quieres HTTPS) ──
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: dinoswiki_nginx
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+  #     - ./nginx/certs:/etc/nginx/certs:ro
+  #   depends_on:
+  #     app:
+  #       condition: service_healthy
+
+volumes:
+  dinoswiki_data:
+    driver: local
+    name: dinoswiki_sqlite_data

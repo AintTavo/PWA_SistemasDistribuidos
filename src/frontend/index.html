@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="description" content="DinosWiki — La enciclopedia interactiva del mundo Mesozoico. Explora más de 200 especies de dinosaurios." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DinosWiki" />
+  
+  <title>DinosWiki 🦕 — Enciclopedia del Mesozoico</title>
+  
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/images/icon-192.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/icon-192.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ╔═══════════════ TOAST NOTIFICATIONS ═══════════════╗ -->
+<div id="toast-container" role="status" aria-live="polite"></div>
+
+<!-- ╔═══════════════ LOADER ═══════════════╗ -->
+<div id="page-loader" class="page-loader">
+  <div class="loader-content">
+    <div class="loader-dino">🦕</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p>Cargando el Mesozoico...</p>
+  </div>
+</div>
+
+<!-- ╔═══════════════ NAVBAR ═══════════════╗ -->
+<nav id="navbar" class="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-brand" data-nav="home">
+      <span class="brand-icon">🦕</span>
+      <span class="brand-text">DINOS<span class="brand-accent">WIKI</span></span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#home" class="nav-link active" data-nav="home">Inicio</a>
+      <a href="#catalog" class="nav-link" data-nav="catalog">Catálogo</a>
+      <a href="#history" class="nav-link nav-auth-required" data-nav="history">Mi Historial</a>
+    </div>
+    <div class="nav-actions">
+      <div id="nav-guest" class="nav-guest">
+        <button class="btn btn-outline btn-sm" data-modal="login">Ingresar</button>
+        <button class="btn btn-primary btn-sm" data-modal="register">Registrarse</button>
+      </div>
+      <div id="nav-user" class="nav-user hidden">
+        <span id="nav-username" class="nav-username"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Salir</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ╔═══════════════ MAIN CONTENT ═══════════════╗ -->
+<main id="app">
+
+  <!-- ══ HOME VIEW ══ -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="hero-particles"></div>
+        <div class="hero-dinos-bg">🦕🦖🦕🦖🦕</div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">🌍 ERA MESOZOICA</div>
+        <h1 class="hero-title">
+          Explora el Mundo<br>
+          <span class="hero-accent">Perdido</span> de los<br>
+          Dinosaurios
+        </h1>
+        <p class="hero-subtitle">
+          La enciclopedia más completa sobre las criaturas que dominaron la Tierra por 165 millones de años. Descubre su biología, comportamiento y su fascinante historia.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" data-nav="catalog">
+            🔍 Explorar Catálogo
+          </button>
+          <button class="btn btn-outline btn-lg" data-modal="register" id="hero-register-btn">
+            ✦ Crear Cuenta
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="stat-total">12</span>
+            <span class="stat-label">Especies</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">165M</span>
+            <span class="stat-label">Años de historia</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Períodos</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-illustration">
+        <div class="hero-trex">🦖</div>
+        <div class="hero-ground"></div>
+      </div>
+    </div>
+
+    <!-- Featured Dinos -->
+    <section class="section-featured">
+      <div class="container">
+        <div class="section-header">
+          <h2>Dinosaurios Destacados</h2>
+          <p>Los más fascinantes del período Cretácico</p>
+        </div>
+        <div class="featured-grid" id="featured-grid">
+          <div class="dino-skeleton"></div>
+          <div class="dino-skeleton"></div>
+          <div class="dino-skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Era Timeline -->
+    <section class="section-timeline">
+      <div class="container">
+        <div class="section-header">
+          <h2>Línea del Tiempo Mesozoica</h2>
+          <p>Tres eras que marcaron la historia de la vida</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item" data-period="Triásico">
+            <div class="timeline-icon">🌋</div>
+            <div class="timeline-content">
+              <h3>Triásico</h3>
+              <span class="timeline-period">252 — 201 Ma</span>
+              <p>Origen de los primeros dinosaurios. El mundo era un supercontinente llamado Pangea.</p>
+            </div>
+          </div>
+          <div class="timeline-item" data-period="Jurásico">
+            <div class="timeline-icon">🌿</div>
+            <div class="timeline-content">
+              <h3>Jurásico</h3>
+              <span class="timeline-period">201 — 145 Ma</span>
+              <p>Los grandes saurópodos y el Allosaurus dominaban un mundo de selvas exuberantes.</p>
+            </div>
+          </div>
+          <div class="timeline-item" data-period="Cretácico">
+            <div class="timeline-icon">🌾</div>
+            <div class="timeline-content">
+              <h3>Cretácico</h3>
+              <span class="timeline-period">145 — 66 Ma</span>
+              <p>El reinado del T. rex y los Triceratops. Las plantas con flores aparecieron por primera vez.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ══ CATALOG VIEW ══ -->
+  <section id="view-catalog" class="view">
+    <div class="catalog-header">
+      <div class="container">
+        <h1>Catálogo de Dinosaurios</h1>
+        <p>Explora todas las especies de nuestra colección</p>
+      </div>
+    </div>
+    <div class="container">
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar dinosaurio..."
+            autocomplete="off"
+          />
+          <button class="search-clear hidden" id="search-clear">✕</button>
+        </div>
+        <div class="filter-chips">
+          <button class="chip chip-active" data-diet="">Todos</button>
+          <button class="chip" data-diet="carnivore">🥩 Carnívoros</button>
+          <button class="chip" data-diet="herbivore">🌿 Herbívoros</button>
+          <button class="chip" data-diet="omnivore">🍄 Omnívoros</button>
+        </div>
+        <div class="sort-wrapper">
+          <select id="sort-select" class="sort-select">
+            <option value="name-asc">Nombre A→Z</option>
+            <option value="name-desc">Nombre Z→A</option>
+            <option value="weight-desc">Mayor peso</option>
+            <option value="length-desc">Mayor longitud</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results info -->
+      <div class="results-info">
+        <span id="results-count"></span>
+      </div>
+
+      <!-- Grid -->
+      <div class="dino-grid" id="catalog-grid"></div>
+
+      <!-- Empty state -->
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon">🦴</div>
+        <h3>No se encontraron dinosaurios</h3>
+        <p>Intenta con otros filtros o términos de búsqueda.</p>
+        <button class="btn btn-primary" id="clear-filters-btn">Limpiar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DETAIL VIEW ══ -->
+  <section id="view-detail" class="view">
+    <div class="container">
+      <button class="btn btn-back" id="back-btn">← Volver al catálogo</button>
+      <div id="dino-detail" class="dino-detail"></div>
+    </div>
+  </section>
+
+  <!-- ══ HISTORY VIEW ══ -->
+  <section id="view-history" class="view">
+    <div class="catalog-header">
+      <div class="container">
+        <h1>Mi Historial de Exploración</h1>
+        <p>Dinosaurios que has visitado recientemente</p>
+      </div>
+    </div>
+    <div class="container">
+      <!-- Stats -->
+      <div class="history-stats" id="history-stats"></div>
+      <!-- Actions -->
+      <div class="history-actions" id="history-actions" style="display:none;">
+        <button class="btn btn-danger btn-sm" id="clear-history-btn">🗑 Limpiar todo el historial</button>
+      </div>
+      <!-- List -->
+      <div id="history-list" class="history-list"></div>
+      <div class="empty-state hidden" id="history-empty">
+        <div class="empty-icon">🔭</div>
+        <h3>Tu historial está vacío</h3>
+        <p>Comienza explorando el catálogo de dinosaurios.</p>
+        <button class="btn btn-primary" data-nav="catalog">Explorar catálogo</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ╔═══════════════ FOOTER ═══════════════╗ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span>🦕</span>
+        <span class="brand-text">DINOS<span class="brand-accent">WIKI</span></span>
+      </div>
+      <p class="footer-copy">© 2025 DinosWiki — Explorando el Mesozoico</p>
+      <p class="footer-sub">Los dinosaurios gobernaron la Tierra por 165 millones de años. Nosotros los recordamos.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ╔═══════════════ MODALS ═══════════════╗ -->
+<div id="modal-overlay" class="modal-overlay hidden">
+
+  <!-- Login Modal -->
+  <div id="modal-login" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <button class="modal-close" aria-label="Cerrar">✕</button>
+    <div class="modal-header">
+      <div class="modal-icon">🦕</div>
+      <h2 id="login-title">Iniciar Sesión</h2>
+      <p>Continúa tu exploración del Mesozoico</p>
+    </div>
+    <form id="login-form" class="modal-form" novalidate>
+      <div class="form-group">
+        <label for="login-email">Correo Electrónico</label>
+        <input type="email" id="login-email" name="email" required autocomplete="email" placeholder="tu@correo.com" />
+        <span class="field-error" id="login-email-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Contraseña</label>
+        <div class="input-password-wrapper">
+          <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="Tu contraseña" />
+          <button type="button" class="toggle-password" aria-label="Ver contraseña">👁</button>
+        </div>
+        <span class="field-error" id="login-password-error"></span>
+      </div>
+      <div class="form-error hidden" id="login-error"></div>
+      <button type="submit" class="btn btn-primary btn-full" id="login-submit">
+        Ingresar
+      </button>
+    </form>
+    <div class="modal-footer">
+      <button class="link-btn" id="forgot-password-btn">¿Olvidaste tu contraseña?</button>
+      <p>¿No tienes cuenta? <button class="link-btn" data-modal-switch="register">Regístrate gratis</button></p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="modal-register" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="register-title">
+    <button class="modal-close" aria-label="Cerrar">✕</button>
+    <div class="modal-header">
+      <div class="modal-icon">🦖</div>
+      <h2 id="register-title">Crear Cuenta</h2>
+      <p>Únete a la comunidad de paleontólogos digitales</p>
+    </div>
+    <form id="register-form" class="modal-form" novalidate>
+      <div class="form-group">
+        <label for="reg-username">Nombre de Usuario</label>
+        <input type="text" id="reg-username" name="username" required autocomplete="username" placeholder="explorador_123" minlength="3" maxlength="30" />
+        <span class="field-hint">Solo letras, números y guiones bajos (3-30 caracteres)</span>
+        <span class="field-error" id="reg-username-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Correo Electrónico</label>
+        <input type="email" id="reg-email" name="email" required autocomplete="email" placeholder="tu@correo.com" />
+        <span class="field-error" id="reg-email-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Contraseña</label>
+        <div class="input-password-wrapper">
+          <input type="password" id="reg-password" name="password" required autocomplete="new-password" placeholder="Mínimo 8 caracteres" />
+          <button type="button" class="toggle-password" aria-label="Ver contraseña">👁</button>
+        </div>
+        <div class="password-strength" id="password-strength"></div>
+        <span class="field-hint">Mínimo 8 caracteres, una mayúscula y un número</span>
+        <span class="field-error" id="reg-password-error"></span>
+      </div>
+      <div class="form-error hidden" id="register-error"></div>
+      <button type="submit" class="btn btn-primary btn-full" id="register-submit">
+        Crear Cuenta
+      </button>
+    </form>
+    <div class="modal-footer">
+      <p>¿Ya tienes cuenta? <button class="link-btn" data-modal-switch="login">Inicia sesión</button></p>
+    </div>
+  </div>
+
+  <!-- Verify Email Success Modal -->
+  <div id="modal-verify-success" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div class="modal-icon">✅</div>
+      <h2>¡Correo Verificado!</h2>
+      <p>Tu cuenta ha sido activada exitosamente. Ya puedes iniciar sesión y explorar el Mesozoico.</p>
+    </div>
+    <div style="padding: 0 24px 24px;">
+      <button class="btn btn-primary btn-full modal-close">Iniciar Sesión</button>
+    </div>
+  </div>
+
+  <!-- Verify Email Invalid Modal -->
+  <div id="modal-verify-invalid" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div class="modal-icon">❌</div>
+      <h2>Enlace Inválido</h2>
+      <p id="verify-invalid-msg">El enlace de verificación es inválido o ha expirado.</p>
+    </div>
+    <div style="padding: 0 24px 24px;">
+      <button class="btn btn-primary btn-full modal-close">Entendido</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- PWA Install Prompt -->
+<div id="install-prompt" class="install-prompt hidden">
+  <div class="install-content">
+    <span class="install-icon">🦕</span>
+    <div>
+      <strong>Instalar DinosWiki</strong>
+      <p>Accede sin internet desde tu pantalla de inicio</p>
+    </div>
+  </div>
+  <div class="install-actions">
+    <button class="btn btn-primary btn-sm" id="install-accept">Instalar</button>
+    <button class="btn btn-ghost btn-sm" id="install-dismiss">Ahora no</button>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

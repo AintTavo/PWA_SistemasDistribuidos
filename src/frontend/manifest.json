@@ -1,0 +1,37 @@
+{
+  "name": "DinosWiki — Enciclopedia del Mesozoico",
+  "short_name": "DinosWiki",
+  "description": "La enciclopedia interactiva de dinosaurios más completa. Explora el Mesozoico.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#0a0a0f",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "es",
+  "categories": ["education", "entertainment"],
+  "icons": [
+    {
+      "src": "/images/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Catálogo",
+      "short_name": "Catálogo",
+      "description": "Ver todos los dinosaurios",
+      "url": "/#catalog",
+      "icons": [{ "src": "/images/icon-192.svg", "sizes": "192x192" }]
+    }
+  ]
+}

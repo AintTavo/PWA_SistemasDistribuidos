@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="40" fill="#0d2b1a"/>
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a4a2e"/>
+      <stop offset="100%" stop-color="#0d1f0f"/>
+    </linearGradient>
+  </defs>
+  <!-- Dino silhouette -->
+  <text x="96" y="120" font-size="90" text-anchor="middle" dominant-baseline="middle">🦕</text>
+  <!-- Border accent -->
+  <rect x="4" y="4" width="184" height="184" rx="36" fill="none" stroke="#52b788" stroke-width="3" opacity="0.5"/>
+</svg>
